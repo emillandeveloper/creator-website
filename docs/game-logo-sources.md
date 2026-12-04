@@ -1,6 +1,6 @@
 # Fuentes de los logos de juegos
 
-Logos descargados el 7 de noviembre de 2026 para identificar los juegos del canal. Los archivos se sirven desde `public/img/logos/`; no se depende de imágenes externas durante la visita. Las marcas y los diseños pertenecen a sus respectivos titulares.
+Fuentes de los logos que identifican los juegos del canal. Los archivos se sirven desde `public/img/logos/`; no se depende de imágenes externas durante la visita. Las marcas y los diseños pertenecen a sus respectivos titulares.
 
 | Archivo | Fuente |
 | --- | --- |
@@ -29,5 +29,8 @@ Logos descargados el 7 de noviembre de 2026 para identificar los juegos del cana
 | `ff-resonance.png` | https://imgeucdn.gamespress.com/cdn/files/Square-Enix-Europe/2026/06/091522-b85bbe08/FINALFANTASY_RESONANCE_logo_TM_EN_rgb_bk.png?w=360&mode=max&otf=y&quality=90&format=png&bgcolor=transparent&sky=ea2574d0f746e932947d936084b1c7ff420cd1e30273b55a51eaa9adc6f8982b |
 | `hack-gu-last-recode.png` | https://hackgul.bn-ent.net/images/top/logo_hack_ls.png |
 | `phantom-brave-hermuda-triangle.png` | https://nisamerica.com/nis-classics/vol-1/img/logos/PB_logo_Remastered_small.png |
+
+| `sea-of-stars.png` | https://images.launchbox-app.com/3a315734-bd28-4bcb-b55c-bc9b30c17a72.png |
+| `suikoden2.png` | https://images.launchbox-app.com/a1bdc32a-b54e-4ddc-aca7-02e52964c62d.png |
 
 El logo de FFVII se comparte entre Randomizer y No Shops / Fixed Party. El de FFX/X-2 identifica también el reto de FFX. Los logos anteriores ya presentes se conservan.

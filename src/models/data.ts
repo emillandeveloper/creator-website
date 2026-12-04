@@ -148,13 +148,13 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Tuesday", es: "Martes" },
     category: "main-a",
-    game: "The Legend of Zelda: Ocarina of Time",
+    game: "Sea of Stars",
     subtitle: {
-      en: "The Legend of Zelda: Ocarina of Time",
-      es: "The Legend of Zelda: Ocarina of Time"
+      en: "Sea of Stars",
+      es: "Sea of Stars"
     },
-    logo: "/img/logos/ocarina-of-time.png",
-    logoScale: 1,
+    logo: "/img/logos/sea-of-stars.png",
+    logoScale: 0.75,
     logoOutline: true,
     timeStart: "19:00",
     timeEnd: "22:00"
@@ -163,13 +163,13 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Wednesday", es: "Miércoles" },
     category: "main-a",
-    game: "The Legend of Zelda: Ocarina of Time",
+    game: "Sea of Stars",
     subtitle: {
-      en: "The Legend of Zelda: Ocarina of Time",
-      es: "The Legend of Zelda: Ocarina of Time"
+      en: "Sea of Stars",
+      es: "Sea of Stars"
     },
-    logo: "/img/logos/ocarina-of-time.png",
-    logoScale: 1,
+    logo: "/img/logos/sea-of-stars.png",
+    logoScale: 0.75,
     logoOutline: true,
     timeStart: "19:00",
     timeEnd: "22:00"
@@ -208,12 +208,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Saturday", es: "Sábado" },
     category: "retro",
-    game: "Suikoden I",
+    game: "Suikoden II",
     subtitle: {
-      en: "Suikoden I",
-      es: "Suikoden I"
+      en: "Suikoden II",
+      es: "Suikoden II"
     },
-    logo: "/img/logos/suikoden1.png",
+    logo: "/img/logos/suikoden2.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -223,12 +223,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Sunday", es: "Domingo" },
     category: "retro",
-    game: "Suikoden I",
+    game: "Suikoden II",
     subtitle: {
-      en: "Suikoden I",
-      es: "Suikoden I"
+      en: "Suikoden II",
+      es: "Suikoden II"
     },
-    logo: "/img/logos/suikoden1.png",
+    logo: "/img/logos/suikoden2.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
