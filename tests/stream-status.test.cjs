@@ -14,14 +14,16 @@ test("Madrid schedule handles start/end boundaries, midnight and seasonal offset
   assert.equal(getScheduledSpotlight("es", new Date("2026-11-09T18:00:00Z")).mode, "scheduled");
   const after = getScheduledSpotlight("es", new Date("2026-11-09T21:00:00Z"));
   assert.equal(after.mode, "upcoming");
-  assert.match(after.game, /Ocarina/);
+  assert.equal(after.game, "Sea of Stars");
   assert.match(after.detail, /Mañana/);
   assert.equal(getMadridDayIndex(new Date("2026-11-08T23:30:00Z")), 0);
   assert.match(getScheduledSpotlight("en", new Date("2026-11-08T23:30:00Z")).detail, /Today/);
   assert.match(getTimeZoneLabel(new Date("2027-03-28T12:00:00Z")), /UTC\+2/);
   assert.equal(getScheduledSpotlight("en", new Date("2027-03-28T17:00:00Z")).mode, "scheduled");
   assert.equal(getScheduledSpotlight("en", new Date("2026-10-25T17:00:00Z")).mode, "upcoming");
-  assert.equal(getScheduledSpotlight("en", new Date("2026-10-25T18:00:00Z")).mode, "scheduled");
+  const sunday = getScheduledSpotlight("en", new Date("2026-10-25T18:00:00Z"));
+  assert.equal(sunday.mode, "scheduled");
+  assert.equal(sunday.game, "Suikoden II");
 });
 
 test("Twitch live checks are cached, coalesced and recover without retaining stale LIVE", async () => {
