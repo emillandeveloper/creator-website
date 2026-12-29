@@ -30,7 +30,7 @@ test('owner catalog persists games and logos, protects writes, and keeps edits a
   assert.match(login.cookie, /HttpOnly/); assert.match(login.cookie, /SameSite=Strict/); assert.match(login.cookie, /Path=\/admin/);
   const cookie = login.cookie.split(';')[0];
   const initial = await call('/admin/api/games', undefined, cookie); assert.equal(initial.status, 200);
-  assert.equal(initial.data.games.length, 37);
+  assert.equal(initial.data.games.length, 42);
   const logo = 'data:image/png;base64,' + (await sharp({ create: { width: 40, height: 30, channels: 4, background: '#1ba4a080' } }).png().toBuffer()).toString('base64');
   const input = { title: 'Prueba <img src=x onerror=alert(1)>', type: 'challenge', status: 'playing', revision: 0, description: { es: 'Descripción de prueba', en: '' }, logo };
   assert.equal((await call('/admin/api/games', input)).status, 401);
@@ -89,7 +89,7 @@ test('owner catalog persists games and logos, protects writes, and keeps edits a
   f.cli('migrate', 'deploy');
   const restarted = await startSite({ DATABASE_URL: f.databaseUrl }); t.after(restarted.stop);
   const persisted = await call('/admin/api/games', undefined, cookie, {}, restarted.origin);
-  assert.equal(persisted.status, 200); assert.equal(persisted.data.games.length, 39);
+  assert.equal(persisted.status, 200); assert.equal(persisted.data.games.length, 44);
   assert.equal(persisted.data.games.find(g => g.id === game.id).title, 'Juego renombrado');
   assert.equal(persisted.data.games.find(g => g.id === base.id).description.es, 'Editado desde admin');
   assert.deepEqual(Buffer.from(await (await fetch(restarted.origin + game.cover)).arrayBuffer()), bytes);

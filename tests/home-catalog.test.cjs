@@ -8,6 +8,7 @@ const { startSite } = require("./helpers.cjs");
 const { HomeController } = require("../dist/controllers/HomeController");
 
 const challengeTitles = [
+  "Final Fantasy X — Community Challenge",
   "Final Fantasy VII — Randomizer",
   "Final Fantasy IX — Solo Garnet",
   "Final Fantasy V — Crystal Roulette Fiesta",
@@ -30,14 +31,21 @@ test("home separates challenges and playthroughs in both languages", async (t) =
     const challenges = document.querySelector("#slide-challenges");
     const playthroughs = document.querySelector("#slide-playthroughs");
     assert.deepEqual(titles(challenges), challengeTitles);
-    assert.equal(titles(playthroughs).length, 30);
-    assert.equal(new Set([...titles(challenges), ...titles(playthroughs)]).size, 36);
+    assert.equal(titles(playthroughs).length, 34);
+    assert.equal(new Set([...titles(challenges), ...titles(playthroughs)]).size, 41);
     assert.ok(!titles(playthroughs).some((title) => challengeTitles.includes(title)));
     assert.ok(titles(playthroughs).includes("Final Fantasy X / X-2 HD Remaster"));
     assert.ok(!document.body.textContent.includes("Baldur's Gate 3"));
 
-    for (const [id, count] of [["challenges-playing", 1], ["challenges-completed", 5], ["playthroughs-playing", 3], ["playthroughs-completed", 27]]) {
+    for (const [id, count] of [["challenges-playing", 1], ["challenges-completed", 6], ["playthroughs-playing", 3], ["playthroughs-completed", 31]]) {
       assert.equal(titles(document.getElementById(id).closest(".game-group")).length, count);
+    }
+    assert.deepEqual(titles(document.querySelector("#slide-now-playing")), [
+      "Final Fantasy X — Community Challenge", "Sea of Stars", "Dragon Quest Monsters: The Withered World", "Vagrant Story",
+    ]);
+    assert.ok(titles(document.getElementById("challenges-completed").closest(".game-group")).includes("Final Fantasy VII — Randomizer"));
+    for (const title of ["The Legend of Zelda: Ocarina of Time", "Final Fantasy Resonance", "Suikoden I", "Suikoden II"]) {
+      assert.ok(titles(document.getElementById("playthroughs-completed").closest(".game-group")).includes(title));
     }
     assert.equal(document.querySelectorAll("#slide-now-playing .game-card").length, 4);
     assert.equal(document.querySelectorAll("#slide-now-playing .type-challenge").length, 1);

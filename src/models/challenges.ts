@@ -12,6 +12,17 @@ export interface ChallengeDetails {
 // can be added later when available; they are not inferred from the game.
 export const CHALLENGES: ChallengeDetails[] = [
   {
+    slug: "ffx-community-challenge",
+    gameTitle: "Final Fantasy X — Community Challenge",
+    format: { en: "Twitch Community Challenge", es: "Desafío de la comunidad de Twitch" },
+    rules: [
+      { en: "Play Final Fantasy X with the community influencing the adventure through Twitch Channel Point redemptions.", es: "Jugar Final Fantasy X con la comunidad influyendo en la aventura mediante canjes de puntos de canal de Twitch." },
+      { en: "Redemptions can temporarily restrict combat commands and change resources or encounter conditions, depending on the active rewards.", es: "Los canjes pueden restringir temporalmente comandos de combate y cambiar recursos o condiciones de encuentros, según las recompensas activas." },
+      { en: "The challenge is to adapt to chat's decisions and complete the adventure.", es: "El reto consiste en adaptarse a las decisiones del chat y completar la aventura." },
+    ],
+    outcome: { en: "In progress. Join the Monday streams to take part.", es: "En curso. Participa en los directos de los lunes." },
+  },
+  {
     slug: "ff7-randomizer",
     gameTitle: "Final Fantasy VII — Randomizer",
     format: { en: "Randomizer", es: "Randomizer" },
@@ -20,7 +31,7 @@ export const CHALLENGES: ChallengeDetails[] = [
       { en: "Enemy encounters and bosses are randomized too.", es: "Los encuentros con enemigos y los jefes también están aleatorizados." },
       { en: "Enemy statistics are adjusted for the encounters.", es: "Las estadísticas de los enemigos se adaptan a los encuentros." },
     ],
-    outcome: { en: "In progress. Check the weekly schedule to follow the next stream on Twitch.", es: "En curso. Consulta el horario semanal para seguir el próximo directo en Twitch." },
+    outcome: { en: "Randomizer completed; the final boss was defeated.", es: "Randomizer completado; jefe final derrotado." },
   },
   {
     slug: "ff9-solo-garnet",

@@ -9,7 +9,7 @@ const { TwitchLiveStatus } = require("../dist/services/twitch-live");
 test("Madrid schedule handles start/end boundaries, midnight and seasonal offsets", () => {
   const before = getScheduledSpotlight("es", new Date("2026-11-09T17:59:00Z"));
   assert.equal(before.mode, "upcoming");
-  assert.match(before.game, /Randomizer/);
+  assert.equal(before.game, "Final Fantasy X · Community Challenge");
   assert.match(before.detail, /Hoy · 19:00–22:00 · Madrid · UTC\+1/);
   assert.equal(getScheduledSpotlight("es", new Date("2026-11-09T18:00:00Z")).mode, "scheduled");
   const after = getScheduledSpotlight("es", new Date("2026-11-09T21:00:00Z"));
@@ -23,7 +23,7 @@ test("Madrid schedule handles start/end boundaries, midnight and seasonal offset
   assert.equal(getScheduledSpotlight("en", new Date("2026-10-25T17:00:00Z")).mode, "upcoming");
   const sunday = getScheduledSpotlight("en", new Date("2026-10-25T18:00:00Z"));
   assert.equal(sunday.mode, "scheduled");
-  assert.equal(sunday.game, "Suikoden II");
+  assert.equal(sunday.game, "Vagrant Story");
 });
 
 test("Twitch live checks are cached, coalesced and recover without retaining stale LIVE", async () => {

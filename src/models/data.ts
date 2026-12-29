@@ -133,12 +133,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Monday", es: "Lunes" },
     category: "challenge",
-    game: "Final Fantasy VII",
+    game: "Final Fantasy X",
     subtitle: {
-      en: "Randomizer",
-      es: "Randomizer"
+      en: "Community Challenge",
+      es: "Community Challenge"
     },
-    logo: "/img/logos/ff7.png",
+    logo: "/img/logos/ff10-x2-hd.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -178,12 +178,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Thursday", es: "Jueves" },
     category: "main-b",
-    game: "Final Fantasy Resonance",
+    game: "Dragon Quest Monsters: The Withered World",
     subtitle: {
-      en: "Final Fantasy Resonance",
-      es: "Final Fantasy Resonance"
+      en: "Dragon Quest Monsters: The Withered World",
+      es: "Dragon Quest Monsters: The Withered World"
     },
-    logo: "/img/logos/ff-resonance.png",
+    logo: "/img/logos/dqm-withered-world.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -193,12 +193,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Friday", es: "Viernes" },
     category: "main-b",
-    game: "Final Fantasy Resonance",
+    game: "Dragon Quest Monsters: The Withered World",
     subtitle: {
-      en: "Final Fantasy Resonance",
-      es: "Final Fantasy Resonance"
+      en: "Dragon Quest Monsters: The Withered World",
+      es: "Dragon Quest Monsters: The Withered World"
     },
-    logo: "/img/logos/ff-resonance.png",
+    logo: "/img/logos/dqm-withered-world.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -208,12 +208,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Saturday", es: "Sábado" },
     category: "retro",
-    game: "Suikoden II",
+    game: "Vagrant Story",
     subtitle: {
-      en: "Suikoden II",
-      es: "Suikoden II"
+      en: "Vagrant Story",
+      es: "Vagrant Story"
     },
-    logo: "/img/logos/suikoden2.png",
+    logo: "/img/logos/vagrant-story.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -223,12 +223,12 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Sunday", es: "Domingo" },
     category: "retro",
-    game: "Suikoden II",
+    game: "Vagrant Story",
     subtitle: {
-      en: "Suikoden II",
-      es: "Suikoden II"
+      en: "Vagrant Story",
+      es: "Vagrant Story"
     },
-    logo: "/img/logos/suikoden2.png",
+    logo: "/img/logos/vagrant-story.png",
     logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
@@ -247,9 +247,67 @@ export const SCHEDULE: ScheduleDay[] = [
 export const GAMES: GameProject[] = [
   /* ---------- NOW PLAYING ---------- */
   {
-    title: "Final Fantasy VII — Randomizer",
+    title: "Final Fantasy X — Community Challenge",
     type: "challenge",
     status: "playing",
+    cover: "/img/logos/ff10-x2-hd.png",
+    coverOutline: true,
+    description: {
+      en: "An interactive Final Fantasy X challenge: chat redeems Twitch Channel Points to influence the run through temporary command restrictions, changes to resources and other surprises.",
+      es: "Un desafío interactivo de Final Fantasy X: el chat canjea puntos de canal de Twitch para influir en la partida mediante restricciones temporales de comandos, cambios de recursos y otras sorpresas."
+    }
+  },
+  {
+    title: "Sea of Stars",
+    type: "playthrough",
+    status: "playing",
+    cover: "/img/logos/sea-of-stars.png",
+    coverScale: 0.75,
+    coverOutline: true,
+    description: {
+      en: "A classic-inspired turn-based RPG following two Warriors of the Solstice.",
+      es: "Un RPG por turnos inspirado en los clásicos, protagonizado por dos Guerreros del Solsticio."
+    }
+  },
+  {
+    title: "Dragon Quest Monsters: The Withered World",
+    type: "playthrough",
+    status: "playing",
+    cover: "/img/logos/dqm-withered-world.png",
+    coverOutline: true,
+    description: {
+      en: "Befriend, raise, synthesize and battle monsters on a new Dragon Quest adventure.",
+      es: "Recluta, entrena, sintetiza y enfrenta monstruos en una nueva aventura de Dragon Quest."
+    }
+  },
+  {
+    title: "Vagrant Story",
+    type: "playthrough",
+    status: "playing",
+    cover: "/img/logos/vagrant-story.png",
+    coverOutline: true,
+    description: {
+      en: "A first full playthrough of the original PlayStation action RPG, exploring the mysteries of Leá Monde.",
+      es: "Primera partida completa del RPG de acción original de PlayStation, explorando los misterios de Leá Monde."
+    }
+  },
+
+  /* ---------- COMPLETED GAMES ---------- */
+  {
+    title: "Suikoden II",
+    type: "playthrough",
+    status: "completed",
+    cover: "/img/logos/suikoden2.png",
+    coverOutline: true,
+    description: {
+      en: "Completed the HD remaster with the true ending.",
+      es: "Remaster HD completado con el final verdadero."
+    }
+  },
+  {
+    title: "Final Fantasy VII — Randomizer",
+    type: "challenge",
+    status: "completed",
     cover: "/img/logos/ff7.png",
     coverOutline: true,
     description: {
@@ -260,7 +318,7 @@ export const GAMES: GameProject[] = [
   {
     title: "The Legend of Zelda: Ocarina of Time",
     type: "playthrough",
-    status: "playing",
+    status: "completed",
     cover: "/img/logos/ocarina-of-time.png",
     coverOutline: true,
     description: {
@@ -271,7 +329,7 @@ export const GAMES: GameProject[] = [
   {
     title: "Final Fantasy Resonance",
     type: "playthrough",
-    status: "playing",
+    status: "completed",
     cover: "/img/logos/ff-resonance.png",
     coverOutline: true,
     description: {
@@ -282,7 +340,7 @@ export const GAMES: GameProject[] = [
   {
     title: "Suikoden I",
     type: "playthrough",
-    status: "playing",
+    status: "completed",
     cover: "/img/logos/suikoden1.png",
     description: {
       en: "The Gate Rune War begins: allies, runes and the 108 Stars of Destiny.",
@@ -291,7 +349,6 @@ export const GAMES: GameProject[] = [
     coverOutline: true
   },
 
-  /* ---------- COMPLETED GAMES ---------- */
   {
     title: "Final Fantasy IX — Solo Garnet",
     type: "challenge",

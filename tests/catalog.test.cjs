@@ -44,9 +44,11 @@ test('public search matches accents and descriptions, combines status, and leave
     status.value = 'playing'; status.dispatchEvent(new dom.window.Event('change'));
     assert.equal(visible().length, 0); assert.equal(section.querySelector('[data-catalog-empty]').hidden, false);
     assert.ok(Array.from(doc.querySelectorAll('#slide-playthroughs .game-card')).every(c => !c.hidden));
+    search.value = 'community challenge'; search.dispatchEvent(new dom.window.Event('input')); assert.equal(visible().length, 1);
+    status.value = 'completed'; status.dispatchEvent(new dom.window.Event('change'));
     search.value = 'randomizer'; search.dispatchEvent(new dom.window.Event('input')); assert.equal(visible().length, 1);
     search.value = ''; status.value = 'all'; status.dispatchEvent(new dom.window.Event('change'));
-    assert.equal(visible().length, 6); assert.equal(section.querySelector('[data-catalog-empty]').hidden, true);
+    assert.equal(visible().length, 7); assert.equal(section.querySelector('[data-catalog-empty]').hidden, true);
     assert.equal(section.querySelectorAll('.game-group[hidden]').length, 0);
     dom.window.close();
   }
