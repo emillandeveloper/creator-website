@@ -74,6 +74,16 @@ test("home separates challenges and playthroughs in both languages", async (t) =
     document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "ArrowRight" }));
     assert.ok(buttons[5].classList.contains("active"));
 
+    const socialCards = Array.from(document.querySelectorAll("#slide-socials .social-btn"));
+    assert.equal(socialCards.length, 6);
+    for (const card of socialCards) {
+      assert.ok(card.querySelector(".social-name").textContent.trim());
+      assert.ok(card.querySelector(".social-caption").textContent.trim());
+      assert.match(card.querySelector(".social-icon").getAttribute("src"), /^\/img\/social\/.*\.svg$/);
+      assert.equal(card.querySelector(".social-icon").getAttribute("alt"), "");
+      assert.equal(card.target, "_blank");
+    }
+
     const assets = new Set(Array.from(document.querySelectorAll("img[src], script[src], link[href]"), (node) => node.getAttribute("src") || node.getAttribute("href")).filter((url) => url.startsWith("/")));
     for (const asset of assets) {
       const assetResponse = await fetch(site.origin + asset);

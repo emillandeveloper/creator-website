@@ -592,3 +592,64 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   .home-page { height: auto; min-height: 100dvh; }
   .home-page .slider-viewport { flex: none; height: 260px; }
 }
+
+
+/* Social hub: a centered, responsive card grid rather than a thin button row. */
+#slide-socials .slide-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#slide-socials .socials-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+}
+#slide-socials .social-btn {
+  position: relative;
+  min-width: 0;
+  max-width: none;
+  min-height: clamp(120px, 17vh, 174px);
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem 0.8rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--social-color) 13%, transparent), transparent 80%),
+    var(--bg-card);
+}
+#slide-socials .social-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+#slide-socials .social-icon { display: block; width: 32px; height: 32px; flex-shrink: 0; }
+#slide-socials .social-caption {
+  font: 0.95rem/1.45 'Cinzel', serif;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+#slide-socials .social-arrow {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  font: 1rem/1 system-ui, sans-serif;
+  color: var(--social-color);
+}
+@media (max-width: 680px) {
+  #slide-socials .socials-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  #slide-socials .social-btn { min-height: 110px; gap: 0.4rem; padding: 0.85rem 0.5rem; }
+  #slide-socials .social-heading { gap: 0.4rem; font-size: 0.58rem; }
+  #slide-socials .social-icon { width: 24px; height: 24px; }
+  #slide-socials .social-caption { font-size: 0.77rem; }
+  #slide-socials .social-arrow { top: 0.45rem; right: 0.5rem; font-size: 0.8rem; }
+}
+@media (max-width: 340px) {
+  #slide-socials .social-heading { gap: 0.3rem; font-size: 0.52rem; }
+  #slide-socials .social-icon { width: 20px; height: 20px; }
+}

@@ -154,7 +154,12 @@
             <% socials.forEach(function(s) { %>
               <a href="<%= s.url %>" target="_blank" rel="noopener"
                  class="social-btn" style="--social-color: <%= s.color %>">
-                <span class="social-name"><%= s.name %></span>
+                <span class="social-heading">
+                  <img class="social-icon" src="<%= s.icon %>" alt="" width="32" height="32">
+                  <span class="social-name"><%= s.name %></span>
+                </span>
+                <span class="social-caption"><%= s.description[lang] %></span>
+                <span class="social-arrow" aria-hidden="true">↗</span>
               </a>
             <% }); %>
           </div>
