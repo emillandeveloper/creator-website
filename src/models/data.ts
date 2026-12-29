@@ -123,7 +123,7 @@ export const PROFILE: CreatorProfile = {
 export const SOCIALS: SocialLink[] = [
   { name: "Twitch",    url: "https://twitch.tv/leonifelheim",     color: "#9146ff", icon: "/img/social/twitch.svg", description: { en: "Live JRPGs and challenges", es: "Directos de JRPGs y desafíos" } },
   { name: "YouTube",   url: "https://youtube.com/@leonifelheim",  color: "#ff0000", icon: "/img/social/youtube.svg", description: { en: "Videos and highlights", es: "Vídeos y momentos del canal" } },
-  { name: "Discord",   url: "https://discord.gg/tuservidor",      color: "#5865f2", icon: "/img/social/discord.svg", description: { en: "Join Jotun’s community", es: "La comunidad de Jotun" } },
+  { name: "Discord",   url: "https://discord.gg/fQqyY35KDy",      color: "#5865f2", icon: "/img/social/discord.svg", description: { en: "Join Jotun’s community", es: "La comunidad de Jotun" } },
   { name: "Twitter/X", url: "https://x.com/leonifelheim",         color: "#1da1f2", icon: "/img/social/x.svg", description: { en: "News and updates", es: "Noticias y novedades" } },
   { name: "Instagram", url: "https://instagram.com/leonifelheim", color: "#e1306c", icon: "/img/social/instagram.svg", description: { en: "Photos and stories", es: "Fotos e historias" } },
   { name: "TikTok",    url: "https://tiktok.com/@leonifelheim",   color: "#00f2ea", icon: "/img/social/tiktok.svg", description: { en: "Short videos and clips", es: "Vídeos cortos y clips" } },
