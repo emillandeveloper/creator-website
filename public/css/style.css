@@ -572,7 +572,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .home-page .lang-toggle { top: 10px; right: 12px; }
 
 @media (max-width: 680px) {
-  .home-page .hero-content { padding: 1.85rem 0.75rem 0.6rem; }
+  .home-page .hero-content { padding: 2.45rem 0.75rem 0.6rem; }
   .home-page .hero-title { font-size: clamp(1.05rem, 4.7vw, 1.8rem); }
   .home-page .hero-tagline { font-size: 0.5rem; line-height: 1.7; }
   .home-page .hero-langs { font-size: 0.46rem; }
@@ -583,7 +583,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   .home-page .stream-spotlight .action-link { font-size: 0.48rem; padding: 0.4rem 0.45rem; }
   .home-page .nav { gap: 0.2rem 0.65rem; padding: 0.4rem 0.5rem; }
   .home-page .slide { padding: 1rem 0.75rem 1.5rem; }
-  .home-page .footer { gap: 0.2rem 0.75rem; font-size: 0.45rem; padding: 0.3rem 0.5rem; }
+  .home-page .footer { gap: 0.15rem 0.4rem; font-size: 0.45rem; letter-spacing: 0.3px; padding: 0.3rem 0.5rem; }
+  .home-page .lang-toggle { top: 7px; right: 8px; }
   .home-page .footer-logo { width: 22px; height: 22px; }
 }
 @media (max-height: 450px) {
