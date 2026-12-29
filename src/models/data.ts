@@ -150,13 +150,13 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Tuesday", es: "Martes" },
     category: "main-a",
-    game: "Sea of Stars",
+    game: "Crimson Desert",
     subtitle: {
-      en: "Sea of Stars",
-      es: "Sea of Stars"
+      en: "Crimson Desert",
+      es: "Crimson Desert"
     },
-    logo: "/img/logos/sea-of-stars.png",
-    logoScale: 0.75,
+    logo: "/img/logos/crimson-desert.png",
+    logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
     timeEnd: "22:00"
@@ -165,13 +165,13 @@ export const SCHEDULE: ScheduleDay[] = [
   {
     name: { en: "Wednesday", es: "Miércoles" },
     category: "main-a",
-    game: "Sea of Stars",
+    game: "Crimson Desert",
     subtitle: {
-      en: "Sea of Stars",
-      es: "Sea of Stars"
+      en: "Crimson Desert",
+      es: "Crimson Desert"
     },
-    logo: "/img/logos/sea-of-stars.png",
-    logoScale: 0.75,
+    logo: "/img/logos/crimson-desert.png",
+    logoScale: 1,
     logoOutline: true,
     timeStart: "19:00",
     timeEnd: "22:00"
@@ -260,15 +260,14 @@ export const GAMES: GameProject[] = [
     }
   },
   {
-    title: "Sea of Stars",
+    title: "Crimson Desert",
     type: "playthrough",
     status: "playing",
-    cover: "/img/logos/sea-of-stars.png",
-    coverScale: 0.75,
+    cover: "/img/logos/crimson-desert.png",
     coverOutline: true,
     description: {
-      en: "A classic-inspired turn-based RPG following two Warriors of the Solstice.",
-      es: "Un RPG por turnos inspirado en los clásicos, protagonizado por dos Guerreros del Solsticio."
+      en: "An open-world action adventure following Kliff across the continent of Pywel.",
+      es: "Una aventura de acción en mundo abierto siguiendo a Kliff por el continente de Pywel."
     }
   },
   {
@@ -295,6 +294,18 @@ export const GAMES: GameProject[] = [
   },
 
   /* ---------- COMPLETED GAMES ---------- */
+  {
+    title: "Sea of Stars",
+    type: "playthrough",
+    status: "completed",
+    cover: "/img/logos/sea-of-stars.png",
+    coverScale: 0.75,
+    coverOutline: true,
+    description: {
+      en: "A classic-inspired turn-based RPG following two Warriors of the Solstice.",
+      es: "Un RPG por turnos inspirado en los clásicos, protagonizado por dos Guerreros del Solsticio."
+    }
+  },
   {
     title: "Suikoden II",
     type: "playthrough",

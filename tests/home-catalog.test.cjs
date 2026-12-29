@@ -31,20 +31,20 @@ test("home separates challenges and playthroughs in both languages", async (t) =
     const challenges = document.querySelector("#slide-challenges");
     const playthroughs = document.querySelector("#slide-playthroughs");
     assert.deepEqual(titles(challenges), challengeTitles);
-    assert.equal(titles(playthroughs).length, 34);
-    assert.equal(new Set([...titles(challenges), ...titles(playthroughs)]).size, 41);
+    assert.equal(titles(playthroughs).length, 35);
+    assert.equal(new Set([...titles(challenges), ...titles(playthroughs)]).size, 42);
     assert.ok(!titles(playthroughs).some((title) => challengeTitles.includes(title)));
     assert.ok(titles(playthroughs).includes("Final Fantasy X / X-2 HD Remaster"));
     assert.ok(!document.body.textContent.includes("Baldur's Gate 3"));
 
-    for (const [id, count] of [["challenges-playing", 1], ["challenges-completed", 6], ["playthroughs-playing", 3], ["playthroughs-completed", 31]]) {
+    for (const [id, count] of [["challenges-playing", 1], ["challenges-completed", 6], ["playthroughs-playing", 3], ["playthroughs-completed", 32]]) {
       assert.equal(titles(document.getElementById(id).closest(".game-group")).length, count);
     }
     assert.deepEqual(titles(document.querySelector("#slide-now-playing")), [
-      "Final Fantasy X — Community Challenge", "Sea of Stars", "Dragon Quest Monsters: The Withered World", "Vagrant Story",
+      "Final Fantasy X — Community Challenge", "Crimson Desert", "Dragon Quest Monsters: The Withered World", "Vagrant Story",
     ]);
     assert.ok(titles(document.getElementById("challenges-completed").closest(".game-group")).includes("Final Fantasy VII — Randomizer"));
-    for (const title of ["The Legend of Zelda: Ocarina of Time", "Final Fantasy Resonance", "Suikoden I", "Suikoden II"]) {
+    for (const title of ["The Legend of Zelda: Ocarina of Time", "Final Fantasy Resonance", "Suikoden I", "Suikoden II", "Sea of Stars"]) {
       assert.ok(titles(document.getElementById("playthroughs-completed").closest(".game-group")).includes(title));
     }
     assert.equal(document.querySelectorAll("#slide-now-playing .game-card").length, 4);

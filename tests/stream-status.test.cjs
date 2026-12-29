@@ -14,7 +14,7 @@ test("Madrid schedule handles start/end boundaries, midnight and seasonal offset
   assert.equal(getScheduledSpotlight("es", new Date("2026-11-09T18:00:00Z")).mode, "scheduled");
   const after = getScheduledSpotlight("es", new Date("2026-11-09T21:00:00Z"));
   assert.equal(after.mode, "upcoming");
-  assert.equal(after.game, "Sea of Stars");
+  assert.equal(after.game, "Crimson Desert");
   assert.match(after.detail, /Mañana/);
   assert.equal(getMadridDayIndex(new Date("2026-11-08T23:30:00Z")), 0);
   assert.match(getScheduledSpotlight("en", new Date("2026-11-08T23:30:00Z")).detail, /Today/);
