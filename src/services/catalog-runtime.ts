@@ -18,6 +18,7 @@ export function mountCatalog(app: Application) {
   const store = new CatalogStore(db);
   const chaos = db ? new ChaosStore(db) : undefined;
   const agent = db ? new ChaosAgentBridge(db) : undefined;
+  const bosses = db ? require("../../runtime/chaos-boss.cjs").create(db, process.env.LEVEL38_ORIGIN) : undefined;
   const router = express.Router();
   router.use((_req, res, next) => {
     res.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex, nofollow",
@@ -44,6 +45,11 @@ export function mountCatalog(app: Application) {
     router.get("/", wrap(async (req, res) => {
       res.render("admin", { configured: true, authenticated: Boolean(await auth.operator(req)) });
     }));
+    router.get("/chaos/callback", limited(12, 60000), wrap(async (req, res) => {
+      const connected = await bosses.callback(req);
+      res.set("Referrer-Policy", "no-referrer");
+      res.redirect(303, "/admin/chaos?oauth=" + (connected ? "ok" : "error"));
+    }));
     router.get("/chaos", wrap(async (req, res) => {
       if (!await auth.operator(req)) { res.redirect(302, "/admin"); return; }
       res.render("chaos-admin");
@@ -55,6 +61,9 @@ export function mountCatalog(app: Application) {
     }));
     router.post("/api/logout", express.json({ limit: "1kb", inflate: false }), wrap(async (req, res) => { await auth.logout(req, res); res.json({ ok: true }); }));
     router.use((req, res, next) => { auth.requireOwner(req).then(owner => { res.locals.owner = owner; next(); }).catch(next); });
+    router.get("/api/chaos/boss", wrap(async (_req, res) => { res.json(await bosses.state()); }));
+    router.post("/api/chaos/boss/:action", limited(25, 60000), express.json({ limit: "1kb", inflate: false }),
+      wrap(async (req, res) => { await bosses.admin(req, res); }));
     router.get("/api/chaos/state", wrap(async (_req, res) => { res.json(await chaos!.state()); }));
     router.get("/api/chaos/agent/status", wrap(async (_req, res) => { res.json(await agent!.status()); }));
     router.post("/api/chaos/agent/pair", limited(5, 60 * 60 * 1000), express.json({ limit: "1kb", inflate: false }), wrap(async (_req, res) => {
@@ -106,6 +115,11 @@ export function mountCatalog(app: Application) {
   agentRouter.use((_req, res, next) => {
     res.set({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }); next();
   });
+  agentRouter.post("/boss", express.json({ limit: "1kb", inflate: false }), wrap(async (req, res) => {
+    if (!agent) { res.sendStatus(503); return; }
+    await agent.heartbeat(req.get("Authorization"), { gameRunning: true, livePotionArmed: false });
+    await bosses.agent(req, res);
+  }));
   agentRouter.post("/heartbeat", express.json({ limit: "1kb", inflate: false }), wrap(async (req, res) => {
     if (!agent) { res.sendStatus(503); return; }
     res.json(await agent.heartbeat(req.get("Authorization"), req.body));
@@ -140,5 +154,5 @@ export function mountCatalog(app: Application) {
     await db.chaosAgent.findFirst({ select: { id: true, livePotionArmed: true } });
     await db.chaosCommand.findFirst({ select: { id: true, mode: true } });
     return true;
-  }, close: async () => { await db?.$disconnect(); } };
+  }, close: async () => { bosses?.close(); await db?.$disconnect(); } };
 }
