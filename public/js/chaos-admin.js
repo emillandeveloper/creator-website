@@ -130,7 +130,6 @@
   async function load() {
     try {
       const state = await api('state');
-      byId('chaos-twitch').textContent = state.twitchConnected ? 'Twitch: conectado' : 'Twitch: pendiente';
       byId('chaos-game').textContent = state.gameConnected ? 'Juego: conectado' : 'Juego: pendiente';
       const list = byId('chaos-rewards'); list.replaceChildren(...state.rewards.map(renderReward));
       renderActivity(state.activity);
@@ -164,6 +163,47 @@
       window.location.assign('/admin');
     } catch (error) { message(error.message, true); }
   });
+  const controls = [...document.querySelectorAll('[data-c3]')];
+  let pending = false;
+  function showBoss(s) {
+    byId('chaos-twitch').textContent = s.connected ? 'Twitch: conectado' : 'Twitch: sin conectar';
+    byId('boss-status').textContent = [s.enabled ? 'Canjes activos' : 'Pasarela detenida',
+      s.online ? 'C3 conectado' : 'C3 sin conectar', s.current, s.warning].filter(Boolean).join(' · ');
+    byId('boss-uri').textContent = s.redirect_uri;
+    byId('boss-list').replaceChildren(...s.offers.map(([title,cost,cd]) =>
+      element('li','',title + ' · ' + cost.toLocaleString('es-ES') + ' puntos · ' + cd/60 + ' min')));
+    byId('boss-names').textContent = Object.entries(s.names).map(([id,name])=>id+' — '+name).join(' / ');
+    for (const btn of controls) {
+      const action = btn.dataset.c3;
+      if (action === 'release') btn.hidden = !s.current || s.enabled || s.online;
+      btn.disabled = (['on','off','sync'].includes(action) && !s.connected) ||
+        (['login','sync','on'].includes(action) && s.enabled) ||
+        (action === 'on' && (!s.online || !!s.current));
+    }
+  }
+  async function refreshBoss(){
+    if (pending) return;
+    try { const state = await api('boss'); if (!pending) showBoss(state); }
+    catch { byId('boss-status').textContent='Sin conexión al servidor. Verifica los canjes en Twitch.'; }
+  }
+  controls.forEach(btn=>btn.addEventListener('click',async()=>{
+    const action=btn.dataset.c3;
+    const prompt={on:'¿Activar los cinco canjes reales de Twitch en este directo?',
+      sync:'¿Crear o actualizar los cinco canjes en Twitch sin activarlos?',
+      release:'¿Has revisado el canje en Twitch y cerrado FFX? Esto no devuelve puntos ni repite el combate.'}[action];
+    if (pending || (prompt && !confirm(prompt))) return;
+    pending=true;
+    try {
+      const result=await api('boss/'+action,{});
+      if (result.url) { window.location.assign(result.url); return; }
+      showBoss(result);
+      message(({test:'Prueba enviada solo a OBS.',sync:'Canjes sincronizados y desactivados.',on:'Canjes activados.',off:'Canjes pausados.'})[action]||'Revisión completada.');
+    } catch(e) { message(e.message,true); }
+    finally { pending=false; }
+  }));
+  if(new URLSearchParams(location.search).get('oauth')==='error') message('No se pudo vincular Twitch. Revisa la cuenta y la URL de retorno.',true);
+  refreshBoss();
+  setInterval(refreshBoss,5000);
   load();
   setInterval(refreshAgent, 5000);
   setInterval(refreshActivity, 7000);
