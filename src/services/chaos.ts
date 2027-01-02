@@ -75,11 +75,15 @@ export class ChaosStore {
   async currentOverlay() {
     // Never replay old redemptions when OBS reconnects.
     const event = await this.db.chaosActivity.findFirst({
-      where: { OR: [{ source: "TEST", status: "SIMULATED" }, { source: "LOCAL", status: "APPLIED" }],
+      where: { OR: [{ source: "TEST", status: "SIMULATED" }, { source: "LOCAL", status: "APPLIED" }, { source: "TWITCH", status: "APPLIED" }],
         occurredAt: { gte: new Date(Date.now() - 11_000) } },
       orderBy: { occurredAt: "desc" },
     });
     if (!event) return null;
+    if (event.rewardId.startsWith("boss:")) return {
+      id: event.id, name: event.rewardId.slice(5), category: "sabotage", viewer: event.viewer,
+      source: event.source, status: event.status, occurredAt: event.occurredAt,
+    };
     const reward = chaosReward(event.rewardId);
     if (!reward) return null;
     return {
